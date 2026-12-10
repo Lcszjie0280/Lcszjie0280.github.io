@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-  schedule:
-    # Daily sync at 04:00 Beijing Time (20:00 UTC)
-    - cron: "0 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -26,21 +23,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
-      - name: Checkout Stanford CS106L notes
-        uses: actions/checkout@v4
-        with:
-          repository: Lcszjie0280/Stanford-CS106L
-          path: _sources/Stanford-CS106L
-          fetch-depth: 0
-
-      - name: Sync notes into content/
-        run: |
-          rm -rf content/CS106L
-          mkdir -p content/CS106L
-          cp -r _sources/Stanford-CS106L/notes/. content/CS106L/
-          rm -rf content/CS106L/.obsidian
-          find content/CS106L -name "*.pdf" -delete
 
       - name: Setup Node.js
         uses: actions/setup-node@v4

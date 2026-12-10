@@ -9,7 +9,6 @@ export const sharedPageComponents: SharedLayout = {
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/Lcszjie0280",
-      "Stanford CS106L": "https://github.com/Lcszjie0280/Stanford-CS106L",
     },
   }),
 }
